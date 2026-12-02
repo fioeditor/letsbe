@@ -39,6 +39,9 @@
 .lb-pj .lb-pick-label { display: none; font-weight: 600; }
 .lb-nopick #single-product [data-variation-id="1"] .js-insta-variation-label { display: none; }
 .lb-nopick #single-product [data-variation-id="1"] .lb-pick-label { display: inline; }
+/* The theme's long transition would fade the preselected size from black after the page shows. */
+.lb-nopick #single-product [data-variation-id="1"] .js-insta-variant,
+.lb-nopick #single-product [data-variation-id="1"] .js-insta-variant .btn-variant-content { transition: none !important; }
 .lb-nopick #single-product [data-variation-id="1"] .js-insta-variant.selected { background: transparent !important; color: var(--lb-ink) !important; border-color: rgba(24, 24, 24, .3) !important; box-shadow: none !important; }
 .lb-nopick #single-product [data-variation-id="1"] .js-insta-variant.selected .btn-variant-content { color: var(--lb-ink) !important; }
 .lb-need-pick #single-product [data-variation-id="1"] { animation: lb-shake .45s var(--lb-ease); }
