@@ -9,7 +9,8 @@
     var HTML_MAIN = __HTML_MAIN__;
     var HTML_END = __HTML_END__;
     var FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap';
-    var CLASSES = ['lb-on', 'lb-pj', 'lb-nopick', 'lb-need-pick'];
+    var CLASSES = ['lb-on', 'lb-pj', 'lb-nopick', 'lb-need-pick', 'lb-bar'];
+    var AUTOPLAY_MS = 3000;
 
     /* Unlisted theme children (app slots) keep the order of the item before them. */
     var ORDER = [
@@ -27,11 +28,14 @@
         ['.lb-trust', 80]
     ];
 
+    var ENTER = ['#product-name', '.lb-promise', '.js-price-container', '.js-product-payments-container', '.lb-coupon', '.js-product-variants', '.lb-sizehelp', '.form-row:not(.js-product-variants)', '.lb-trust'];
+
     var root = document.documentElement;
     var added = [];
     var ordered = [];
     var observers = [];
     var listeners = [];
+    var cleanups = [];
 
     function reveal() { root.classList.remove('lb-loading'); }
     function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -87,6 +91,16 @@
         });
     }
 
+    function enterColumn(info) {
+        if (reducedMotion()) { return; }
+        ENTER.forEach(function (sel, i) {
+            var el = info.querySelector(sel);
+            if (!el) { return; }
+            el.style.setProperty('--lb-d', (120 + i * 60) + 'ms');
+            el.classList.add('lb-enter');
+        });
+    }
+
     function sizeGroup() {
         return document.querySelector('#single-product .js-product-variants-group[data-variation-id="' + SIZE_VARIATION + '"]');
     }
@@ -113,6 +127,16 @@
         e.stopImmediatePropagation();
         nudge();
     }
+    /* The theme's fixed bar button only scrolls to the form; ask for the size or buy right away instead. */
+    function barBuy(e) {
+        var t = e.target;
+        if (!t.closest || !t.closest('#single-product .js-fixed-product-form .js-scroll-to-form')) { return; }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (root.classList.contains('lb-nopick')) { nudge(); return; }
+        var buy = document.querySelector('#single-product .form-row .js-addtocart');
+        if (buy) { buy.click(); }
+    }
     function picked(e) {
         var t = e.target;
         if (t.closest && t.closest('#single-product .js-insta-variant[data-variation-id="' + SIZE_VARIATION + '"]')) {
@@ -134,6 +158,7 @@
         }
         root.classList.add('lb-nopick');
         on(document, 'click', guard, true);
+        on(document, 'click', barBuy, true);
         on(document, 'submit', guard, true);
         on(document, 'click', picked, false);
     }
@@ -175,18 +200,149 @@
                 if (en.isIntersecting) { en.target.classList.add('lb-in'); io.unobserve(en.target); }
             });
         }, { rootMargin: '0px 0px -8% 0px' });
-        each(els, function (el) { el.classList.add('lb-rv'); io.observe(el); });
+        each(els, function (el) {
+            var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.hasAttribute('data-rv'); });
+            var i = sibs.indexOf(el);
+            if (i > 0) { el.style.setProperty('--lb-d', Math.min(i, 5) * 90 + 'ms'); }
+            el.classList.add('lb-rv');
+            io.observe(el);
+        });
         observers.push(io);
     }
 
+    function stickyBar() {
+        var row = document.querySelector('#single-product .form-row:not(.js-product-variants)');
+        if (!row || !('IntersectionObserver' in window)) { return; }
+        var io = new IntersectionObserver(function (entries) {
+            root.classList.toggle('lb-bar', !entries[0].isIntersecting);
+        });
+        io.observe(row);
+        observers.push(io);
+    }
+
+    function galleryCount() {
+        var box = document.querySelector('#single-product .js-swiper-product');
+        var sw = box && box.swiper;
+        var total = box ? box.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length : 0;
+        if (!sw || total < 2) { return; }
+        var badge = document.createElement('span');
+        badge.className = 'lb-count';
+        badge.setAttribute('aria-hidden', 'true');
+        box.appendChild(badge);
+        added.push(badge);
+        function update() {
+            var i = typeof sw.realIndex === 'number' ? sw.realIndex : sw.activeIndex;
+            badge.textContent = (i + 1) + ' / ' + total;
+        }
+        update();
+        sw.on('slideChange', update);
+        cleanups.push(function () { sw.off('slideChange', update); });
+    }
+
+    function carousel(list, label) {
+        var items = list.children;
+        var n = items.length;
+        if (n < 2) { return; }
+        var mobile = window.matchMedia('(max-width: 767px)');
+        var dots = document.createElement('div');
+        dots.className = 'lb-dots';
+        for (var k = 0; k < n; k++) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'lb-dot';
+            b.setAttribute('aria-label', label + ' ' + (k + 1));
+            b.appendChild(document.createElement('span'));
+            dots.appendChild(b);
+        }
+        list.parentNode.insertBefore(dots, list.nextSibling);
+        added.push(dots);
+
+        var index = 0, timer = null, resume = null, visible = false, held = false;
+        function step() { return items[1].offsetLeft - items[0].offsetLeft; }
+        function mark(i) {
+            index = i;
+            each(dots.children, function (d, j) {
+                d.classList.remove('is-on');
+                if (j === i) { void d.offsetWidth; d.classList.add('is-on'); }
+            });
+        }
+        function go(i) {
+            i = (i + n) % n;
+            list.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reducedMotion() ? 'auto' : 'smooth' });
+            mark(i);
+        }
+        function running() { return mobile.matches && visible && !held && !document.hidden && !reducedMotion(); }
+        function schedule() {
+            clearTimeout(timer);
+            dots.classList.toggle('is-playing', running());
+            if (running()) { timer = setTimeout(function () { go(index + 1); schedule(); }, AUTOPLAY_MS); }
+        }
+        function hold() {
+            held = true;
+            schedule();
+            clearTimeout(resume);
+            resume = setTimeout(function () { held = false; mark(index); schedule(); }, AUTOPLAY_MS * 2);
+        }
+        var settle = null;
+        on(list, 'scroll', function () {
+            clearTimeout(settle);
+            settle = setTimeout(function () {
+                var i = Math.round(list.scrollLeft / step());
+                if (i !== index) { mark(Math.max(0, Math.min(n - 1, i))); }
+            }, 120);
+        }, false);
+        on(list, 'pointerdown', hold, false);
+        on(list, 'touchstart', hold, false);
+        each(dots.children, function (d, j) { on(d, 'click', function () { hold(); go(j); }, false); });
+        on(document, 'visibilitychange', schedule, false);
+        if (mobile.addEventListener) { on(mobile, 'change', schedule, false); }
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; schedule(); }, { threshold: 0.5 });
+            io.observe(list);
+            observers.push(io);
+        }
+        cleanups.push(function () { clearTimeout(timer); clearTimeout(resume); clearTimeout(settle); });
+        mark(0);
+    }
+
+    function setupVideo() {
+        each(document.querySelectorAll('.lb-main .lb-player'), function (box) {
+            var video = box.querySelector('video');
+            var play = box.querySelector('.lb-play');
+            if (!video || !play) { return; }
+            on(play, 'click', function () {
+                box.classList.add('lb-playing');
+                video.controls = true;
+                video.focus();
+                var p = video.play();
+                if (p && p.catch) {
+                    p.catch(function (err) {
+                        console.error("[Let's Be · Polo Julia] video did not play:", err);
+                        box.classList.remove('lb-playing');
+                    });
+                }
+            }, false);
+            on(video, 'ended', function () {
+                box.classList.remove('lb-playing');
+                video.controls = false;
+                video.load();
+            }, false);
+        });
+    }
+
     function unmount() {
+        cleanups.forEach(function (fn) { fn(); });
         listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2], l[3]); });
         observers.forEach(function (o) { o.disconnect(); });
         added.forEach(function (n) { if (n.parentNode) { n.parentNode.removeChild(n); } });
-        ordered.forEach(function (el) { el.style.order = ''; el.classList.remove('lb-item'); });
+        ordered.forEach(function (el) {
+            el.style.order = '';
+            el.style.removeProperty('--lb-d');
+            el.classList.remove('lb-item', 'lb-enter');
+        });
         each(document.querySelectorAll('.lb-ship'), function (el) { el.classList.remove('lb-ship'); });
         CLASSES.forEach(function (c) { root.classList.remove(c); });
-        listeners = []; observers = []; added = []; ordered = [];
+        listeners = []; observers = []; added = []; ordered = []; cleanups = [];
         delete window.lbPoloJulia;
     }
 
@@ -213,6 +369,7 @@
         }
         insert(info, null, HTML_BUY).forEach(function (n) { n.classList.add('lb-buy-node'); });
         orderColumn(info);
+        enterColumn(info);
         setupPick();
 
         insert(sp.parentNode, sp.nextSibling, HTML_MAIN);
@@ -222,6 +379,11 @@
         insert(after.parentNode, after.nextSibling, HTML_END);
 
         each(document.querySelectorAll('[data-lb-pick]'), function (b) { on(b, 'click', scrollToPicker, false); });
+        setupVideo();
+        stickyBar();
+        galleryCount();
+        var steps = document.querySelector('.lb-main .lb-steps');
+        if (steps) { carousel(steps, 'Ir para a etapa'); }
         freeShipping();
         syncPrice();
         root.classList.add('lb-on', 'lb-pj');

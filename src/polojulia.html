@@ -36,15 +36,15 @@
       <p class="lb-lead" data-rv>Cada etapa da Polo Julia é feita à mão, do primeiro traço ao acabamento. Por isso cada peça é única.</p>
       <div class="lb-steps lb-scroller">
         <figure class="lb-step" data-rv>
-          <img src="__ASSETS__/pj-desenho.jpg" alt="Mão desenhando pássaros e galhos sobre o molde da Polo Julia" loading="lazy" width="720" height="1280">
+          <div class="lb-media"><img src="__ASSETS__/pj-desenho.jpg" alt="Mão desenhando pássaros e galhos sobre o molde da Polo Julia" loading="lazy" width="720" height="1280"></div>
           <figcaption><h3><span>1</span>O desenho</h3><p>Pássaros, galhos e flores são desenhados à mão antes de qualquer ponto.</p></figcaption>
         </figure>
         <figure class="lb-step" data-rv>
-          <img src="__ASSETS__/pj-bordando.jpg" alt="Miçangas sendo aplicadas uma a uma sobre o tecido" loading="lazy" width="720" height="1280">
+          <div class="lb-media"><img src="__ASSETS__/pj-bordando.jpg" alt="Miçangas sendo aplicadas uma a uma sobre o tecido" loading="lazy" width="720" height="1280"></div>
           <figcaption><h3><span>2</span>O bordado</h3><p>As miçangas são aplicadas uma a uma, seguindo o traço do desenho.</p></figcaption>
         </figure>
         <figure class="lb-step" data-rv>
-          <img src="__ASSETS__/pj-passaro.jpg" alt="Pássaro bordado com miçangas verdes, rosas e vermelhas, ao lado de flores de pérola" loading="lazy" width="720" height="1280">
+          <div class="lb-media"><img src="__ASSETS__/pj-passaro.jpg" alt="Pássaro bordado com miçangas verdes, rosas e vermelhas, ao lado de flores de pérola" loading="lazy" width="720" height="1280"></div>
           <figcaption><h3><span>3</span>O acabamento</h3><p>Pérolas e flores completam cada galho, até a gola.</p></figcaption>
         </figure>
       </div>
@@ -67,9 +67,9 @@
       <h2 id="lb-h-close" data-rv>De perto</h2>
       <p class="lb-lead" data-rv>Gola contornada de pérolas, flores de paetê e pássaros em miçanga.</p>
       <div class="lb-close lb-scroller">
-        <img src="__ASSETS__/pj-gola.jpg" alt="Gola da Polo Julia contornada de pérolas, com flores e um pássaro amarelo" loading="lazy" width="720" height="1280" data-rv>
-        <img src="__ASSETS__/pj-amarelo.jpg" alt="Galhos com flores rosas e pérolas e um pássaro amarelo bordado" loading="lazy" width="720" height="1280" data-rv>
-        <img src="__ASSETS__/pj-close.jpg" alt="Detalhe do bordado da Polo Julia vestida, perto da gola" loading="lazy" width="720" height="1280" data-rv>
+        <div class="lb-media" data-rv><img src="__ASSETS__/pj-gola.jpg" alt="Gola da Polo Julia contornada de pérolas, com flores e um pássaro amarelo" loading="lazy" width="720" height="1280"></div>
+        <div class="lb-media" data-rv><img src="__ASSETS__/pj-amarelo.jpg" alt="Galhos com flores rosas e pérolas e um pássaro amarelo bordado" loading="lazy" width="720" height="1280"></div>
+        <div class="lb-media" data-rv><img src="__ASSETS__/pj-close.jpg" alt="Detalhe do bordado da Polo Julia vestida, perto da gola" loading="lazy" width="720" height="1280"></div>
       </div>
       <dl class="lb-specs" data-rv>
         <div><dt>Tecido</dt><dd>100% algodão PIMA</dd></div>
@@ -84,7 +84,13 @@
 
   <section class="lb-sec" aria-labelledby="lb-h-video">
     <div class="lb-wrap lb-split lb-video">
-      <video src="__ASSETS__/pj-video.mp4" poster="__ASSETS__/pj-poster.jpg" controls playsinline preload="none" aria-label="Vídeo da Polo Julia vestida" data-rv></video>
+      <div class="lb-player" data-rv>
+        <video src="__ASSETS__/pj-video.mp4" poster="__ASSETS__/pj-poster.jpg" playsinline preload="none" aria-label="Vídeo da Polo Julia vestida"></video>
+        <button type="button" class="lb-play" aria-label="Assistir ao vídeo da Polo Julia">
+          <span class="lb-play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.2 5.1a.8.8 0 0 0-1.2.7z"/></svg></span>
+          <span class="lb-play-cap"><b>Polo Julia em movimento</b><span>0:25</span></span>
+        </button>
+      </div>
       <div data-rv>
         <h2 id="lb-h-video">Veja a peça em movimento</h2>
         <p>O brilho das pérolas e o relevo das miçangas aparecem melhor no vídeo do que na foto.</p>
@@ -100,17 +106,17 @@
       <h2 id="lb-h-guar" data-rv>Compre com tranquilidade</h2>
       <ul class="lb-guar">
         <li data-rv>
-          <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          <svg class="lb-ico lb-draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M9 14 4 9l5-5"/><path pathLength="1" d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
           <h3>7 dias para devolver</h3>
           <p>Não serviu ou mudou de ideia? Peça a devolução em até 7 dias corridos após receber, com a peça sem uso e com as etiquetas.</p>
         </li>
         <li data-rv>
-          <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <svg class="lb-ico lb-draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path pathLength="1" d="m9 12 2 2 4-4"/></svg>
           <h3>90 dias para defeito</h3>
           <p>Defeito de fabricação tem 90 dias corridos após a entrega para troca ou devolução, sem custo depois de comprovado.</p>
         </li>
         <li data-rv>
-          <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>
+          <svg class="lb-ico lb-draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>
           <h3>Atendimento direto</h3>
           <p>Fale com a gente pelo WhatsApp <a href="https://wa.me/5531993421357" target="_blank" rel="noopener">(31) 99342-1357</a>.</p>
         </li>
