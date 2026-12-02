@@ -239,7 +239,7 @@
         cleanups.push(function () { sw.off('slideChange', update); });
     }
 
-    function carousel(list, label) {
+    function carousel(list, label, autoplay) {
         var items = list.children;
         var n = items.length;
         if (n < 2) { return; }
@@ -271,7 +271,7 @@
             list.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reducedMotion() ? 'auto' : 'smooth' });
             mark(i);
         }
-        function running() { return mobile.matches && visible && !held && !document.hidden && !reducedMotion(); }
+        function running() { return autoplay && mobile.matches && visible && !held && !document.hidden && !reducedMotion(); }
         function schedule() {
             clearTimeout(timer);
             dots.classList.toggle('is-playing', running());
@@ -318,10 +318,30 @@
         var parts = sec.querySelectorAll('.products-section-title-container, .products-section-container');
         each(parts, function (el) { el.setAttribute('data-rv', ''); });
         var slider = sec.querySelector('.js-swiper-related');
-        if (slider && slider.swiper) { slider.swiper.update(); }
+        var sw = slider && slider.swiper;
+        if (sw) {
+            /* Two whole cards on mobile instead of the theme's 2.25; breakpoints read originalParams on resize. */
+            var spv = sw.params.slidesPerView;
+            var ospv = sw.originalParams && sw.originalParams.slidesPerView;
+            if (spv === 2.25) { sw.params.slidesPerView = 2; }
+            if (ospv === 2.25) { sw.originalParams.slidesPerView = 2; }
+            sw.update();
+            if (window.ResizeObserver) {
+                var lastWidth = slider.clientWidth;
+                var ro = new ResizeObserver(function () {
+                    if (slider.clientWidth !== lastWidth) { lastWidth = slider.clientWidth; sw.update(); }
+                });
+                ro.observe(slider);
+                observers.push(ro);
+            }
+            cleanups.push(function () {
+                sw.params.slidesPerView = spv;
+                if (sw.originalParams) { sw.originalParams.slidesPerView = ospv; }
+            });
+        }
         cleanups.push(function () {
             sec.classList.remove('lb-related');
-            if (slider && slider.swiper) { slider.swiper.update(); }
+            if (sw) { sw.update(); }
             each(parts, function (el) {
                 el.removeAttribute('data-rv');
                 el.classList.remove('lb-rv', 'lb-in');
@@ -408,7 +428,9 @@
         stickyBar();
         galleryCount();
         var steps = document.querySelector('.lb-main .lb-steps');
-        if (steps) { carousel(steps, 'Ir para a etapa'); }
+        if (steps) { carousel(steps, 'Ir para a etapa', true); }
+        var close = document.querySelector('.lb-main .lb-close');
+        if (close) { carousel(close, 'Ir para a foto', false); }
         freeShipping();
         syncPrice();
         setupRelated();
