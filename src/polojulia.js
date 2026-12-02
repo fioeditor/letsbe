@@ -107,7 +107,11 @@
     }
     function scrollToPicker() {
         var target = sizeGroup() || document.querySelector('#single-product .js-product-variants');
-        if (target) { target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' }); }
+        if (!target) { return; }
+        /* Smooth scrollIntoView does not move this page (tested in the store); window.scrollTo does. */
+        var r = target.getBoundingClientRect();
+        var top = r.top + window.pageYOffset - (window.innerHeight - r.height) / 2;
+        window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() ? 'auto' : 'smooth' });
     }
     function guard(e) {
         if (!root.classList.contains('lb-nopick')) { return; }
