@@ -128,7 +128,9 @@
     function setupPick() {
         var group = sizeGroup();
         if (!group) { throw new Error('size group not found'); }
-        var label = group.querySelector('label.form-label');
+        /* The group also holds a hidden <select> with its own label; use the visible one. */
+        var current = group.querySelector('.js-insta-variation-label');
+        var label = current && current.parentNode;
         if (label) {
             var hint = document.createElement('span');
             hint.className = 'lb-pick-label';
