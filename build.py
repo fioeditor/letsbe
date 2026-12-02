@@ -1,8 +1,3 @@
-"""Builds dist/<product>.js for every src/<product>.js (with its .css and .html).
-
-    python build.py                 # assets from the published jsDelivr version (@1)
-    python build.py --assets URL    # another base URL for assets/ (tests)
-"""
 import json
 import pathlib
 import re

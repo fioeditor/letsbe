@@ -1,6 +1,3 @@
-/* Let's Be · Polo Julia. Everything is scoped to html.lb-pj, so without the class
-   the theme page is untouched. Body font stays the theme's (Outfit); Fraunces only
-   for section titles and quotes. */
 .lb-pj {
     --lb-ink: #181818;
     --lb-soft: #5f5a53;
@@ -12,8 +9,7 @@
 }
 .lb-ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Purchase column: theme children reordered, theme markup untouched.
-   Without flex: 0 0 auto and min-width: 0 the desktop column breaks. ---------- */
+/* Without flex: 0 0 auto and min-width: 0 the desktop column breaks. */
 .lb-pj #single-product .product-info { display: flex; flex-direction: column; min-width: 0; }
 .lb-pj #single-product #product_form,
 .lb-pj #single-product .js-product-detail-bottom { display: contents; }
@@ -32,7 +28,6 @@
 .lb-pj .lb-coupon b { font-weight: 600; letter-spacing: .04em; }
 .lb-pj .lb-coupon .lb-ico { width: 20px; height: 20px; }
 
-/* Variants */
 .lb-pj #single-product .js-product-variants .form-label { font-size: 15px; margin-bottom: 10px; }
 .lb-pj #single-product .js-insta-variant.bullet-variation { border-radius: 8px; transition: border-color .2s, background-color .2s, color .2s; }
 .lb-pj #single-product .js-insta-variant.bullet-variation:hover { border-color: var(--lb-ink); }
@@ -52,12 +47,10 @@
 .lb-pj .lb-pickmsg { display: none; width: 100%; margin: 0 0 4px; color: var(--lb-alert); font-weight: 500; }
 .lb-need-pick .lb-pickmsg { display: block; }
 
-/* Buy row */
 .lb-pj #single-product .btn-add-to-cart { min-height: 54px; border-radius: 10px; font-size: 16px; letter-spacing: .02em; transition: background-color .2s, opacity .2s; }
 .lb-pj #single-product .form-quantity { border-radius: 10px; }
 .lb-pj #single-product .btn-whats { width: 100%; border-radius: 10px; }
 
-/* Shipping calculator, always open */
 .lb-pj #single-product .lb-ship { margin: 20px 0 0 !important; padding: 0 !important; }
 .lb-pj #single-product .lb-ship .shipping-calculator { margin: 0 !important; border: 1px solid var(--lb-line); border-radius: 12px; }
 .lb-pj #single-product .lb-ship .js-accordion-private-toggle { pointer-events: none; padding: 14px 16px 6px !important; }
@@ -70,7 +63,6 @@
 .lb-pj .lb-trust b { font-weight: 500; color: var(--lb-ink); }
 .lb-pj .lb-trust .lb-ico { color: var(--lb-ink); }
 
-/* ---------- Sections ---------- */
 .lb-main, .lb-end { color: var(--lb-ink); }
 .lb-pj .lb-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .lb-pj .lb-sec { padding: 52px 0; border-top: 1px solid var(--lb-line); }
@@ -80,7 +72,6 @@
 .lb-pj .lb-lead { max-width: 58ch; margin: 0 0 28px; color: var(--lb-soft); }
 .lb-pj .lb-main img, .lb-pj .lb-main video, .lb-pj .lb-end img { display: block; max-width: 100%; height: auto; }
 
-/* Horizontal scrollers on phones, grids from tablet up */
 .lb-pj .lb-scroller { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 14px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; }
 .lb-pj .lb-scroller::-webkit-scrollbar { display: none; }
 .lb-pj .lb-scroller > * { scroll-snap-align: start; min-width: 0; }
@@ -136,7 +127,6 @@
 
 .lb-pj .lb-main a:focus-visible, .lb-pj .lb-btn:focus-visible, .lb-pj .lb-faq summary:focus-visible, .lb-pj .lb-sizehelp a:focus-visible { outline: 2px solid var(--lb-ink); outline-offset: 3px; }
 
-/* Entrance on scroll (class added by the script only when motion is allowed) */
 .lb-pj .lb-rv { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--lb-ease), transform .7s var(--lb-ease); }
 .lb-pj .lb-rv.lb-in { opacity: 1; transform: none; }
 

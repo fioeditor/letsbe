@@ -1,7 +1,3 @@
-<!-- Let's Be · páginas de produto. Paste in: Configurações > Códigos externos > "Para a loja".
-     Only acts on the product paths listed in PAGES. It hides the original product block for at most
-     2.5 s while the page script loads; if the script fails, the original page shows normally.
-     To remove the new layout, delete this snippet. -->
 <script>
 (function () {
   var PAGES = { '/produtos/polojulia/': 'polojulia' };
@@ -15,8 +11,6 @@
   d.classList.add('lb-loading');
   setTimeout(function () { d.classList.remove('lb-loading'); }, 2500);
   var j = document.createElement('script');
-  /* jsDelivr tells browsers to keep the file for 7 days; the hourly stamp makes visitors
-     pick up a new published version within an hour. */
   j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/letsbe@1/dist/' + file + '.js?h=' + Math.floor(Date.now() / 3600000);
   j.async = true;
   j.onerror = function () { d.classList.remove('lb-loading'); };
