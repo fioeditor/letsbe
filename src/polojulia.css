@@ -36,13 +36,13 @@
 .lb-pj #single-product .js-product-variants .form-label { font-size: 15px; margin-bottom: 10px; }
 .lb-pj #single-product .js-insta-variant.bullet-variation { border-radius: 8px; transition: border-color .2s, background-color .2s, color .2s; }
 .lb-pj #single-product .js-insta-variant.bullet-variation:hover { border-color: var(--lb-ink); }
-.lb-pj .lb-pick-label { display: none; font-weight: 600; margin-left: 4px; }
+.lb-pj .lb-pick-label { display: none; font-weight: 600; }
 .lb-nopick #single-product [data-variation-id="1"] .js-insta-variation-label { display: none; }
 .lb-nopick #single-product [data-variation-id="1"] .lb-pick-label { display: inline; }
 .lb-nopick #single-product [data-variation-id="1"] .js-insta-variant.selected { background: transparent !important; color: var(--lb-ink) !important; border-color: rgba(24, 24, 24, .3) !important; box-shadow: none !important; }
 .lb-nopick #single-product [data-variation-id="1"] .js-insta-variant.selected .btn-variant-content { color: var(--lb-ink) !important; }
 .lb-need-pick #single-product [data-variation-id="1"] { animation: lb-shake .45s var(--lb-ease); }
-.lb-need-pick #single-product [data-variation-id="1"] .js-insta-variant { border-color: var(--lb-alert) !important; }
+.lb-need-pick.lb-nopick #single-product [data-variation-id="1"] .js-insta-variant { border-color: var(--lb-alert) !important; }
 
 .lb-pj .lb-sizehelp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 20px; font-size: 14px; color: var(--lb-soft); }
 .lb-pj .lb-sizehelp a { color: var(--lb-ink); text-decoration: underline; text-underline-offset: 3px; }
