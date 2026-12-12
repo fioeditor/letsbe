@@ -1,0 +1,15 @@
+{
+    "out": "polojulia.js",
+    "scope": "lb-pj",
+    "js": [
+        "core/dom.js", "core/money.js",
+        "components/column/column.js", "components/picker/picker.js", "components/shipping/shipping.js",
+        "components/price/price.js", "components/motion/motion.js", "components/sticky-bar/sticky-bar.js",
+        "components/gallery/gallery.js", "components/carousel/carousel.js", "components/related/related.js",
+        "components/video/video.js",
+        "pages/polojulia/polojulia.js",
+        "components/pdp/pdp.js"
+    ],
+    "css": ["components/pdp/pdp.css"],
+    "html": "pages/polojulia/polojulia.html"
+}

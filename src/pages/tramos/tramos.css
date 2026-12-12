@@ -1,0 +1,12 @@
+.lb-page .lb-media video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* The planweb stories bubble is fixed inside a shadow root; a transformed host becomes its containing block, so moving the host lifts it above the fixed bar. */
+/* Scaled to the WhatsApp button (100px to 45px) and mirrored to its side offset: the widget sits 20px inside the host, so 20 * .45 + 26 = 35px. */
+.lb-page .stories-video-planweb { position: fixed; left: 0; bottom: 0; width: 0; height: 0; z-index: 9999999; transform-origin: 0 100%; transform: translate(26px, -11px) scale(.45); transition: transform .35s var(--lb-ease); }
+.lb-page.lb-bar .stories-video-planweb { transform: translate(26px, -111px) scale(.45); }
+@media (max-width: 767px) {
+    .lb-page.lb-bar .stories-video-planweb { transform: translate(26px, -87px) scale(.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lb-page .stories-video-planweb { transition: none; }
+}

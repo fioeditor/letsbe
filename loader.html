@@ -1,12 +1,12 @@
 <script>
 (function () {
-  var PAGES = { '/produtos/polojulia/': 'polojulia', '/produtos/t-ramos-laterais/': 'tramos' };
+  var PAGES = { '/': 'home', '/produtos/polojulia/': 'polojulia', '/produtos/t-ramos-laterais/': 'tramos' };
   var path = location.pathname.replace(/\/?$/, '/');
   var file = PAGES[path];
   if (!file) { return; }
   var d = document.documentElement;
   var s = document.createElement('style');
-  s.textContent = 'html.lb-loading #single-product{opacity:0}';
+  s.textContent = 'html.lb-loading #single-product,html.lb-loading .js-home-sections-container{opacity:0}';
   (document.head || d).appendChild(s);
   d.classList.add('lb-loading');
   setTimeout(function () { d.classList.remove('lb-loading'); }, 2500);

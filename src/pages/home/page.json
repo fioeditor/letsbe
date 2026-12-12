@@ -1,0 +1,7 @@
+{
+    "out": "home.js",
+    "standalone": true,
+    "js": ["pages/home/home.js"],
+    "css": ["pages/home/home.css"],
+    "html": "pages/home/home.html"
+}
