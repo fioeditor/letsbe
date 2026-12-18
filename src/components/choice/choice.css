@@ -1,0 +1,3 @@
+.lb-page .lb-stock { margin: -8px 0 18px; font-size: 14px; font-weight: 500; color: var(--lb-alert); }
+.lb-page .lb-stock[hidden] { display: none; }
+.lb-page .lb-bar-choice { margin-left: 6px; color: var(--lb-soft); }

@@ -1,7 +1,7 @@
 // Player with cover (.lb-player) and muted close-up loops (.lb-loop).
 /* Muted close-up loop: plays only while on screen, never with reduced motion. */
 function loopVideos() {
-    each(document.querySelectorAll('.lb-main .lb-loop'), function (v) {
+    each(document.querySelectorAll('.lb-main .lb-loop, #single-product .lb-loop'), function (v) {
         v.removeAttribute('autoplay');
         v.pause();
         if (reducedMotion()) { v.controls = true; return; }

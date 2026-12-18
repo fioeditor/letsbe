@@ -1,0 +1,4 @@
+/* Customer messages (assets/home-review-*.webp): .lb-stars above, .lb-close.lb-scroller.lb-msgs cards. */
+.lb-page .lb-stars { display: flex; gap: 4px; margin: 0 0 14px; color: #b98a2f; }
+.lb-page .lb-stars svg { width: 22px; height: 22px; fill: currentColor; }
+.lb-page .lb-msgs .lb-media { border: 1px solid var(--lb-line); }

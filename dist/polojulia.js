@@ -211,8 +211,9 @@
     function galleryCount() {
         var box = document.querySelector('#single-product .js-swiper-product');
         var sw = box && box.swiper;
-        var total = box ? box.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length : 0;
-        if (!sw || total < 2) { return; }
+        /* Counted on every update: the color gallery changes how many slides there are. */
+        function total() { return box.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; }
+        if (!sw || total() < 2) { return; }
         var badge = document.createElement('span');
         badge.className = 'lb-count';
         badge.setAttribute('aria-hidden', 'true');
@@ -220,11 +221,11 @@
         added.push(badge);
         function update() {
             var i = typeof sw.realIndex === 'number' ? sw.realIndex : sw.activeIndex;
-            badge.textContent = (i + 1) + ' / ' + total;
+            badge.textContent = (i + 1) + ' / ' + total();
         }
         update();
-        sw.on('slideChange', update);
-        cleanups.push(function () { sw.off('slideChange', update); });
+        sw.on('slideChange update', update);
+        cleanups.push(function () { sw.off('slideChange update', update); });
     }
 
     // .lb-scroller carousel: one item at a time on mobile with dots; optional autoplay every AUTOPLAY_MS.
@@ -343,7 +344,7 @@
     // Player with cover (.lb-player) and muted close-up loops (.lb-loop).
     /* Muted close-up loop: plays only while on screen, never with reduced motion. */
     function loopVideos() {
-        each(document.querySelectorAll('.lb-main .lb-loop'), function (v) {
+        each(document.querySelectorAll('.lb-main .lb-loop, #single-product .lb-loop'), function (v) {
             v.removeAttribute('autoplay');
             v.pause();
             if (reducedMotion()) { v.controls = true; return; }
@@ -471,11 +472,12 @@
         each(document.querySelectorAll('[data-lb-pick]'), function (b) { on(b, 'click', scrollToPicker, false); });
         setupVideo();
         stickyBar();
+        if (PAGE.colorGallery) { setupColorGallery(); }
         galleryCount();
+        if (PAGE.choice) { setupChoice(); }
         var steps = document.querySelector('.lb-main .lb-steps');
         if (steps) { carousel(steps, 'Ir para a etapa', true); }
-        var close = document.querySelector('.lb-main .lb-close');
-        if (close) { carousel(close, 'Ir para a foto', false); }
+        each(document.querySelectorAll('.lb-main .lb-close'), function (list) { carousel(list, 'Ir para a foto', false); });
         if (PAGE.loopVideos) { loopVideos(); }
         freeShipping();
         syncPrice();

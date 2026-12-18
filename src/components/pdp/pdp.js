@@ -51,11 +51,12 @@ function mount() {
     each(document.querySelectorAll('[data-lb-pick]'), function (b) { on(b, 'click', scrollToPicker, false); });
     setupVideo();
     stickyBar();
+    if (PAGE.colorGallery) { setupColorGallery(); }
     galleryCount();
+    if (PAGE.choice) { setupChoice(); }
     var steps = document.querySelector('.lb-main .lb-steps');
     if (steps) { carousel(steps, 'Ir para a etapa', true); }
-    var close = document.querySelector('.lb-main .lb-close');
-    if (close) { carousel(close, 'Ir para a foto', false); }
+    each(document.querySelectorAll('.lb-main .lb-close'), function (list) { carousel(list, 'Ir para a foto', false); });
     if (PAGE.loopVideos) { loopVideos(); }
     freeShipping();
     syncPrice();

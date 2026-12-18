@@ -1,0 +1,13 @@
+/* The theme's size guide only has trouser measurements. */
+.lb-page #single-product [data-toggle="#size-guide-modal"] { display: none !important; }
+/* The planweb bubble plays the same video that is now in the gallery. */
+.lb-page .stories-video-planweb, .lb-page .stories-video-planweb-widget { display: none !important; }
+
+.lb-page .lb-pair { margin-top: 20px; }
+.lb-page .lb-pair img { width: 96px; height: 120px; }
+.lb-page .lb-pair .lb-btn, .lb-page .lb-pair .lb-btn:hover { color: #fff; text-decoration: none; }
+
+/* The cover photo is taller than the mobile frame: keep the face in it. */
+@media (max-width: 767px) {
+    .lb-page #single-product .js-swiper-product [data-image="1231031025"] .product-slider-image { object-position: 50% 14%; }
+}

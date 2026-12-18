@@ -1,0 +1,15 @@
+{
+    "out": "indiegolden.js",
+    "scope": "lb-ig",
+    "js": [
+        "core/dom.js", "core/money.js",
+        "components/column/column.js", "components/picker/picker.js", "components/shipping/shipping.js",
+        "components/price/price.js", "components/motion/motion.js", "components/sticky-bar/sticky-bar.js",
+        "components/gallery/gallery.js", "components/carousel/carousel.js", "components/related/related.js",
+        "components/video/video.js", "components/color-gallery/color-gallery.js", "components/choice/choice.js",
+        "pages/indiegolden/indiegolden.js",
+        "components/pdp/pdp.js"
+    ],
+    "css": ["components/pdp/pdp.css", "components/color-gallery/color-gallery.css", "components/choice/choice.css", "components/reviews/reviews.css", "pages/indiegolden/indiegolden.css"],
+    "html": "pages/indiegolden/indiegolden.html"
+}
