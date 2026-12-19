@@ -347,7 +347,7 @@
         each(document.querySelectorAll('.lb-main .lb-loop, #single-product .lb-loop'), function (v) {
             v.removeAttribute('autoplay');
             v.pause();
-            if (reducedMotion()) { v.controls = true; return; }
+            if (reducedMotion()) { v.controls = !v.hasAttribute('data-lb-own'); return; }
             if (!('IntersectionObserver' in window)) { return; }
             var io = new IntersectionObserver(function (entries) {
                 if (entries[0].isIntersecting) {
